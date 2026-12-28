@@ -30,9 +30,4 @@ The Vite dev server starts on `http://localhost:5173` and proxies `/api` and `/u
 ```bash
 cd server
 npm test
-```
 
-## Demo Accounts
-- **Administrator:** `admin@alif.com` / `Ad123456`
-- **Teacher 1:** `teacher1@alifkg.com` / `Password123!`
-- **Parent 1:** `parent1@alifkg.com` / `Password123!`

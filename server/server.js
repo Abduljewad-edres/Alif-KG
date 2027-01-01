@@ -5,18 +5,19 @@ import { seedIfEmpty } from './utils/seed.js';
 
 dotenv.config();
 
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
 
 async function startServer() {
   try {
+    console.log('Starting ALIF KG server...');
     await connectDB();
     const seedRes = await seedIfEmpty();
     if (seedRes.seeded) {
-      console.log('Seeded initial ALIF KG demo accounts and data.');
+      console.log('Seeded initial ALIF KG accounts and data.');
     }
 
-    app.listen(PORT, () => {
-      console.log(`ALIF KG server running on http://localhost:${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`ALIF KG server running on http://0.0.0.0:${PORT}`);
     });
   } catch (err) {
     console.error('Failed to start server:', err);

@@ -3,6 +3,7 @@ import { Images } from 'lucide-react';
 import PublicLayout from '../../layouts/PublicLayout';
 import Modal from '../../components/Modal';
 import api from '../../services/api';
+import { resolveFileUrl } from '../../utils/format';
 import { useLanguage } from '../../hooks/useLanguage';
 
 export default function ImagesPage() {
@@ -51,7 +52,7 @@ export default function ImagesPage() {
                 >
                   <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
                     <img
-                      src={img.imageUrl}
+                      src={resolveFileUrl(img.imageUrl)}
                       alt={caption || 'ALIF KG student photo'}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -92,7 +93,7 @@ export default function ImagesPage() {
         {activeImage && (
           <div className="space-y-3">
             <img
-              src={activeImage.imageUrl}
+              src={resolveFileUrl(activeImage.imageUrl)}
               alt={activeImage.title || 'ALIF KG'}
               className="w-full max-h-[65vh] object-contain rounded-xl bg-slate-100"
             />

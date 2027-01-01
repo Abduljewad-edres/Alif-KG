@@ -5,7 +5,7 @@ import StatusBadge from '../../components/StatusBadge';
 import Modal from '../../components/Modal';
 import EthiopianDatePicker from '../../components/EthiopianDatePicker';
 import api from '../../services/api';
-import { formatDate } from '../../utils/format';
+import { formatDate, resolveFileUrl } from '../../utils/format';
 import { useLanguage } from '../../hooks/useLanguage';
 
 const EMPTY_FORM = {
@@ -213,7 +213,7 @@ export default function AdminStudents() {
                         <div className="flex items-center gap-3">
                           {s.photo ? (
                             <img
-                              src={s.photo}
+                              src={resolveFileUrl(s.photo)}
                               alt={s.fullName}
                               className="w-9 h-9 rounded-full object-cover border border-slate-200"
                             />

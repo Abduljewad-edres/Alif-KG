@@ -1,7 +1,7 @@
 import { Printer, CheckCircle2, ExternalLink } from 'lucide-react';
 import Modal from './Modal';
 import SchoolLogo from './SchoolLogo';
-import { formatDate, formatETB } from '../utils/format';
+import { formatDate, formatETB, resolveFileUrl } from '../utils/format';
 import { useLanguage } from '../hooks/useLanguage';
 
 export default function ReceiptModal({ isOpen, onClose, receipt }) {
@@ -83,7 +83,7 @@ export default function ReceiptModal({ isOpen, onClose, receipt }) {
           </span>
           {receipt.paymentProof && (
             <a
-              href={receipt.paymentProof}
+              href={resolveFileUrl(receipt.paymentProof)}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-sky-600 font-semibold hover:underline no-print"

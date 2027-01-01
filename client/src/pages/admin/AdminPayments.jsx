@@ -5,7 +5,7 @@ import StatusBadge from '../../components/StatusBadge';
 import Modal from '../../components/Modal';
 import ReceiptModal from '../../components/ReceiptModal';
 import api from '../../services/api';
-import { formatDate, formatETB } from '../../utils/format';
+import { formatDate, formatETB, resolveFileUrl } from '../../utils/format';
 import { useLanguage } from '../../hooks/useLanguage';
 
 export default function AdminPayments() {
@@ -258,7 +258,7 @@ export default function AdminPayments() {
                 <div className="p-6 text-center space-y-2">
                   <p className="text-sm font-semibold text-slate-700">{t('adminPayments.pdfTitle')}</p>
                   <a
-                    href={proofTarget.paymentProof}
+                    href={resolveFileUrl(proofTarget.paymentProof)}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-semibold"
@@ -268,7 +268,7 @@ export default function AdminPayments() {
                 </div>
               ) : (
                 <img
-                  src={proofTarget.paymentProof}
+                  src={resolveFileUrl(proofTarget.paymentProof)}
                   alt="Uploaded payment receipt"
                   className="max-h-[400px] w-auto object-contain"
                 />
@@ -277,7 +277,7 @@ export default function AdminPayments() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <a
-                href={proofTarget.paymentProof}
+                href={resolveFileUrl(proofTarget.paymentProof)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 hover:underline"

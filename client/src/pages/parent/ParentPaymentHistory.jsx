@@ -4,7 +4,7 @@ import DashboardLayout from '../../layouts/DashboardLayout';
 import StatusBadge from '../../components/StatusBadge';
 import ReceiptModal from '../../components/ReceiptModal';
 import api from '../../services/api';
-import { formatDate, formatETB } from '../../utils/format';
+import { formatDate, formatETB, resolveFileUrl } from '../../utils/format';
 import { useLanguage } from '../../hooks/useLanguage';
 
 export default function ParentPaymentHistory() {
@@ -82,7 +82,7 @@ export default function ParentPaymentHistory() {
                       <p className="font-mono text-slate-400">{p.transactionReference || '—'}</p>
                       {p.paymentProof && (
                         <a
-                          href={p.paymentProof}
+                          href={resolveFileUrl(p.paymentProof)}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1 text-sky-600 hover:underline mt-0.5"

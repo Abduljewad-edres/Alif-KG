@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ImagePlus, Trash2, Upload, AlertCircle, CheckCircle2 } from 'lucide-react';
 import DashboardLayout from '../../layouts/DashboardLayout';
 import api from '../../services/api';
-import { formatDate } from '../../utils/format';
+import { formatDate, resolveFileUrl } from '../../utils/format';
 import { useLanguage } from '../../hooks/useLanguage';
 
 export default function AdminGallery() {
@@ -170,7 +170,7 @@ export default function AdminGallery() {
                 >
                   <div className="aspect-[4/3] bg-slate-200 overflow-hidden">
                     <img
-                      src={img.imageUrl}
+                      src={resolveFileUrl(img.imageUrl)}
                       alt={caption || 'Student photo'}
                       className="w-full h-full object-cover"
                     />

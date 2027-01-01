@@ -445,4 +445,14 @@ describe('ALIF KG SRS Acceptance & Security Tests', () => {
     const afterDel = await request(app).get('/api/gallery');
     assert.equal(afterDel.body.images.length, 0);
   });
+
+  it('16. Root & API health endpoints respond for separate deployment health checks', async () => {
+    const rootRes = await request(app).get('/');
+    assert.equal(rootRes.status, 200);
+    assert.equal(rootRes.body.status, 'ok');
+
+    const healthRes = await request(app).get('/api/health');
+    assert.equal(healthRes.status, 200);
+    assert.equal(healthRes.body.status, 'ok');
+  });
 });

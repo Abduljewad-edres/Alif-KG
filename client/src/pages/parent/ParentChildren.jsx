@@ -3,7 +3,7 @@ import { GraduationCap, BookOpen, UserCheck } from 'lucide-react';
 import DashboardLayout from '../../layouts/DashboardLayout';
 import StatusBadge from '../../components/StatusBadge';
 import api from '../../services/api';
-import { formatDate } from '../../utils/format';
+import { formatDate, resolveFileUrl } from '../../utils/format';
 import { useLanguage } from '../../hooks/useLanguage';
 
 export default function ParentChildren() {
@@ -22,7 +22,7 @@ export default function ParentChildren() {
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 {c.photo ? (
-                  <img src={c.photo} alt={c.fullName} className="w-12 h-12 rounded-full object-cover border border-slate-200" />
+                  <img src={resolveFileUrl(c.photo)} alt={c.fullName} className="w-12 h-12 rounded-full object-cover border border-slate-200" />
                 ) : (
                   <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">
                     <GraduationCap className="w-6 h-6" />

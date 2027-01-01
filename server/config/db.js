@@ -2,16 +2,39 @@ import mongoose from 'mongoose';
 
 let memoryServer = null;
 
+function sanitizeMongoUri(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  let cleaned = raw.trim();
+  // Strip accidental surrounding quotes pasted into hosting env dashboards
+  if (
+    (cleaned.startsWith('"') && cleaned.endsWith('"')) ||
+    (cleaned.startsWith("'") && cleaned.endsWith("'"))
+  ) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+  // Strip accidental KEY= prefix if pasted into Value field
+  cleaned = cleaned.replace(/^(MONGO_URI|MONGODB_URI)\s*=\s*/i, '').trim();
+  return cleaned;
+}
+
 export async function connectDB(uriOverride) {
-  const mongoUri =
+  const rawUri =
     uriOverride ||
     process.env.MONGO_URI ||
     process.env.MONGODB_URI ||
     'mongodb://127.0.0.1:27017/alif_kg';
 
+  const mongoUri = sanitizeMongoUri(rawUri);
+
   try {
     if (process.env.USE_IN_MEMORY_DB === 'true' && !uriOverride) {
       throw new Error('USE_IN_MEMORY_DB enabled');
+    }
+    if (!/^mongodb(\+srv)?:\/\//i.test(mongoUri)) {
+      const prefixPreview = mongoUri.slice(0, 18);
+      throw new Error(
+        `Invalid MONGO_URI format (starts with "${prefixPreview}..."). Must start with mongodb:// or mongodb+srv://`
+      );
     }
     const conn = await mongoose.connect(mongoUri, {
       serverSelectionTimeoutMS: 15000,
